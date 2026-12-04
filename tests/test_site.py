@@ -161,6 +161,28 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn('5.939', html)
         self.assertIn('6.152', html)
 
+    def test_store_sales_project_follows_usd_thb(self):
+        html = (ROOT / 'index.html').read_text()
+        self.assertIn('https://github.com/chetsada-phu/store-sales-time-series-forecasting', html)
+        store = html.split('id="store-sales-forecasting">', 1)[1].split('</article>', 1)[0]
+        visible = store.split('<details>', 1)[0]
+        self.assertLess(html.index('<h3>USD/THB forecasting</h3>'), html.index('<h3>Store sales forecasting</h3>'))
+        self.assertLess(html.index('<h3>Store sales forecasting</h3>'), html.index('<h3>Retail sales forecasting</h3>'))
+        for method, folds, holdout in (
+            ('Seasonal-naive baseline', '0.4623', '0.4281'),
+            ('Ridge, one model per series', '0.4094', '0.3929'),
+            ('LightGBM, lags ≥ 16', '0.3954', '0.3851'),
+            ('LightGBM, recursive', '0.3847', '0.3806'),
+        ):
+            with self.subTest(method=method):
+                self.assertIn(method, visible)
+                self.assertIn(folds, visible)
+                self.assertIn(holdout, visible)
+        self.assertIn('1,782', visible)
+        self.assertIn('28,512', visible)
+        self.assertIn('0.39653', visible)
+        self.assertIn('school-supplies', store)
+
     def test_sales_comparison_is_visible_without_expanding(self):
         html = (ROOT / 'index.html').read_text()
         retail = html.split('id="retail-forecasting">', 1)[1].split('</article>', 1)[0]
@@ -192,7 +214,7 @@ class PortfolioTests(unittest.TestCase):
 
     def test_project_disclosures_remain(self):
         html = (ROOT / 'index.html').read_text()
-        self.assertEqual(html.count('<details>'), 7)
+        self.assertEqual(html.count('<details>'), 8)
 
 
 if __name__ == '__main__':
