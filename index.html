@@ -379,6 +379,60 @@
                             <path d="M7 17 17 7M7 7h10v10" />
                         </svg></a>
                 </article>
+                <article class="project" id="store-sales-forecasting">
+                    <div class="type">Kaggle project · Corporación Favorita</div>
+                    <h3>Store sales forecasting</h3>
+                    <p>Forecasting 16 days of daily sales for 1,782 series (54 stores × 33 product families) from
+                        about 3 million rows of history, scored with RMSLE.</p>
+                    <div class="finding">0.3806 RMSLE on an untouched hold-out<small>Recursive LightGBM, compared with
+                            0.4281 for the seasonal-naive baseline. Public leaderboard score: 0.39653.</small></div>
+                    <div class="forecast-columns">
+                        <div>
+                            <h4>Four models, one information rule</h4>
+                            <table class="forecast-results sales-results">
+                                <caption>RMSLE · Lower is better</caption>
+                                <thead><tr><th scope="col">Method</th><th scope="col">3-fold mean</th><th scope="col">Hold-out</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Seasonal-naive baseline</th><td>0.4623</td><td>0.4281</td></tr>
+                                    <tr><th scope="row">Ridge, one model per series</th><td>0.4094</td><td>0.3929</td></tr>
+                                    <tr><th scope="row">LightGBM, lags ≥ 16</th><td>0.3954</td><td>0.3851</td></tr>
+                                    <tr><th scope="row">LightGBM, recursive</th><td><strong>0.3847</strong></td><td><strong>0.3806</strong></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <h4>Validation, selection, and the final output</h4>
+                            <p><strong>Evaluation design:</strong> three rolling origins in 2017, each forecasting the
+                                next 16 days with sales known only up to the origin. Promotions, holidays and calendar
+                                features are known in advance, as they are in the test. A fourth origin (12 June 2017)
+                                was held out from every decision and scored once at the end.</p>
+                            <p><strong>Selection:</strong> each idea had to improve RMSLE by at least 0.002, a bar set
+                                before the run. A direct 16-model strategy, XGBoost, Tweedie and Poisson objectives,
+                                ETS blends and several feature sets did not pass it.</p>
+                            <p><strong>Deliverable:</strong> a 28,512-row <code>id, sales</code> file that matches the
+                                Kaggle submission row for row. The notebook runs end to end in about 3 minutes.</p>
+                            <p><strong>Finding:</strong> the ranking held on the hold-out, but the gain over the
+                                baseline shrank from 0.078 in cross-validation to 0.048, so the fold scores are somewhat
+                                optimistic.</p>
+                        </div>
+                    </div>
+                    <div class="tags"><span>LightGBM</span><span>Ridge</span><span>Recursive forecasting</span><span>Temporal
+                            validation</span></div>
+                    <details>
+                        <summary>Evaluation limitations</summary>
+                        <p>Three folds and one hold-out are a small sample, and the history window, tree count and
+                            multi-step strategy were all chosen on the same folds. None of the folds covers the drop
+                            after the Sierra school-supplies peak, which is where the test window falls.</p>
+                        <p>The promotion field counts promoted items but not discount depth or advertising, and stock
+                            caps sales, so observed sales are not unconstrained demand. The leaderboard score is public
+                            and the competition is ongoing, so it is not a final ranking.</p>
+                    </details><a class="button" href="https://github.com/chetsada-phu/store-sales-time-series-forecasting"
+                        target="_blank" rel="noopener">View repository <svg class="link-arrow" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M7 17 17 7M7 7h10v10" />
+                        </svg></a>
+                </article>
                 <article class="project" id="retail-forecasting">
                     <div class="type">Kaggle project · Retail</div>
                     <h3>Retail sales forecasting</h3>
