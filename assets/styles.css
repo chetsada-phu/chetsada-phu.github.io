@@ -105,7 +105,7 @@ details strong { color: var(--ink); }
 .award > a { display: block; height: 100%; min-height: 280px; overflow: hidden; }
 .photo { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .award > a:hover .photo { transform: scale(1.035); }
-.award:nth-child(2) .photo { object-position: center 55%; }
+.award:nth-child(3) .photo { object-position: center 55%; }
 .card-body { min-width: 0; padding: 23px; }
 .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 7px; background: #fbf0e8; border-radius: 4px; color: var(--gold); font: 10px/1.6 var(--mono); }
 .badge::before { content: '✦'; }
