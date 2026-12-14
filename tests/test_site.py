@@ -214,7 +214,7 @@ class PortfolioTests(unittest.TestCase):
 
     def test_project_disclosures_remain(self):
         html = (ROOT / 'index.html').read_text()
-        self.assertEqual(html.count('<details>'), 8)
+        self.assertEqual(html.count('<details>'), 9)
 
 
 if __name__ == '__main__':
