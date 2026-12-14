@@ -179,7 +179,7 @@ class PortfolioTests(unittest.TestCase):
                 self.assertIn(folds, visible)
                 self.assertIn(holdout, visible)
         self.assertIn('1,782', visible)
-        self.assertIn('28,512', visible)
+        self.assertIn('28,512', store)
         self.assertIn('0.39653', visible)
         self.assertIn('school-supplies', store)
 
@@ -195,9 +195,9 @@ class PortfolioTests(unittest.TestCase):
             with self.subTest(model=model):
                 self.assertIn(model, visible)
                 self.assertIn(mae, visible)
-        self.assertIn('Evaluation design:', visible)
-        self.assertIn('Deliverable:', visible)
-        self.assertIn('45,000', visible)
+        self.assertIn('Evaluation design:', retail)
+        self.assertIn('Deliverable:', retail)
+        self.assertIn('45,000', retail)
         self.assertIn('not Kaggle leaderboard scores', retail)
 
     def test_forecasting_models_are_visible_without_expanding(self):
@@ -206,7 +206,7 @@ class PortfolioTests(unittest.TestCase):
         visible = research.split('<details>', 1)[0]
         for model in ('Random Walk', 'Drift', 'ARIMA', 'Ridge', 'XGBoost', 'RNN', 'LSTM', 'Transformer'):
             self.assertIn(model, visible)
-        self.assertIn('Open the holdout once', visible)
+        self.assertIn('Open the holdout once', research)
         self.assertIn('No model beat Random Walk', visible)
         for value in ('+0.2%', '+19.7%', '438 holdout days'):
             self.assertIn(value, visible)

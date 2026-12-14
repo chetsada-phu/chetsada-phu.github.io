@@ -277,12 +277,8 @@
             </div>
             <div class="projects">
                 <article class="project">
-                    <div class="project-visual visual-risk" aria-label="Fraud scoring workflow">
-                        <div class="visual-caption">Risk is a score. Action is a decision.</div>
-                        <p class="visual-note">From transaction data to a decision you can explain.</p>
-                        <div class="decision-path"><span>Transactions<small>past-only features</small></span><span class="path-arrow" aria-hidden="true">→</span><span>Risk model<small>compare & evaluate</small></span><span class="path-arrow" aria-hidden="true">→</span><span>Decision<small>approve / review</small></span></div>
-                    </div>
-                    <div class="type">Predictive modeling · Decision design</div>
+<div class="project-main">
+<div class="type">Predictive modeling · Decision design</div>
                     <h3>Payment fraud risk modeling</h3>
                     <p>A fraud-scoring prototype that compares rules, Logistic Regression, and XGBoost, then turns risk
                         scores into approve, review, and decline decisions.</p>
@@ -290,27 +286,33 @@
                             Precision, review capacity, and cost analysis.</small></div>
                     <div class="tags">
                         <span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>FastAPI</span></div>
-                    <details>
-                        <summary>Methods, results, and limitations</summary>
-                        <p><strong>My work:</strong> past-only temporal features, model comparison, decision thresholds,
-                            sensitivity analysis, reason codes, and API scoring. The pipeline is covered by 153 tests.
-                        </p>
-                        <p><strong>Finding:</strong> held-out evidence for the challenger was mixed, so it remained
-                            provisional. This is a research prototype, not a deployed bank fraud system.</p>
-                    </details><a href="https://github.com/chetsada-phu/fintech-fraud-detection" target="_blank"
+<a href="https://github.com/chetsada-phu/fintech-fraud-detection" target="_blank"
                         rel="noopener" class="button">View repository <svg class="link-arrow" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                             stroke-linejoin="round" aria-hidden="true" focusable="false">
                             <path d="M7 17 17 7M7 7h10v10" />
                         </svg></a>
-                </article>
-                <article class="project">
-                    <div class="project-visual visual-query" aria-label="Natural language to SQL workflow">
-                        <div class="visual-caption">Ask a question. Inspect the query.</div>
-                        <div class="query-prompt">“What does the data tell us?”</div>
-                        <div class="query-code"><span>question</span> → schema → SQL → <span>read-only results</span></div>
+</div>
+<div class="project-side">
+<div class="project-visual visual-risk" aria-label="Fraud scoring workflow">
+                        <div class="visual-caption">Risk is a score. Action is a decision.</div>
+                        <p class="visual-note">From transaction data to a decision you can explain.</p>
+                        <div class="decision-path"><span>Transactions<small>past-only features</small></span><span class="path-arrow" aria-hidden="true">→</span><span>Risk model<small>compare & evaluate</small></span><span class="path-arrow" aria-hidden="true">→</span><span>Decision<small>approve / review</small></span></div>
                     </div>
-                    <div class="type">Applied AI · Data access</div>
+</div>
+<details>
+                        <summary>Methods, results, and limitations</summary>
+
+                        <p><strong>My work:</strong> past-only temporal features, model comparison, decision thresholds,
+                            sensitivity analysis, reason codes, and API scoring. The pipeline is covered by 153 tests.
+                        </p>
+                        <p><strong>Finding:</strong> held-out evidence for the challenger was mixed, so it remained
+                            provisional. This is a research prototype, not a deployed bank fraud system.</p>
+                    </details>
+</article>
+                <article class="project">
+<div class="project-main">
+<div class="type">Applied AI · Data access</div>
                     <h3>Text-to-SQL data assistant</h3>
                     <p>A Streamlit assistant that imports CSV files into SQLite and uses relevant schema context to
                         generate SQL for exploring the data.</p>
@@ -318,18 +320,28 @@
                             validation, row limits, and automatic repair.</small></div>
                     <div class="tags"><span>Python</span><span>Streamlit</span><span>SQLite</span><span>LLMs</span>
                     </div>
-                    <details>
-                        <summary>Methods and scope</summary>
-                        <p>I built the CSV ingestion and query workflow with schema retrieval, SELECT/CTE validation, a
-                            repair step, and unit tests. Validation reduces query risk but does not guarantee that an
-                            answer is semantically correct.</p>
-                    </details><a href="https://github.com/chetsada-phu/text-to-sql-chatbot" target="_blank"
+<a href="https://github.com/chetsada-phu/text-to-sql-chatbot" target="_blank"
                         rel="noopener" class="button">View repository <svg class="link-arrow" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                             stroke-linejoin="round" aria-hidden="true" focusable="false">
                             <path d="M7 17 17 7M7 7h10v10" />
                         </svg></a>
-                </article>
+</div>
+<div class="project-side">
+<div class="project-visual visual-query" aria-label="Natural language to SQL workflow">
+                        <div class="visual-caption">Ask a question. Inspect the query.</div>
+                        <div class="query-prompt">“What does the data tell us?”</div>
+                        <div class="query-code"><span>question</span> → schema → SQL → <span>read-only results</span></div>
+                    </div>
+</div>
+<details>
+                        <summary>Methods and scope</summary>
+
+                        <p>I built the CSV ingestion and query workflow with schema retrieval, SELECT/CTE validation, a
+                            repair step, and unit tests. Validation reduces query risk but does not guarantee that an
+                            answer is semantically correct.</p>
+                    </details>
+</article>
             </div>
         </section>
 
@@ -343,30 +355,24 @@
             </div>
             <div class="projects forecast-projects">
                 <article class="project">
-                    <div class="type">USD/THB · Model comparison · Walk-forward evaluation</div>
+<div class="project-main">
+<div class="type">USD/THB · Model comparison · Walk-forward evaluation</div>
                     <h3>USD/THB forecasting</h3>
                     <p>I tested whether statistical, machine learning and neural models can forecast the USD/THB rate
                         1, 5 and 20 trading days ahead better than assuming it will not change.</p>
-                    <div class="forecast-columns">
-                        <div>
-                            <h4>What was compared</h4>
-                            <p>Daily data from 2012 to September 2026. Exchange-rate history alone, then with interest-rate
-                                and inflation differentials, Brent oil and VIX added.</p>
-                            <ul class="model-list">
-                                <li><strong>Random Walk:</strong> the future rate equals the latest one; the baseline to beat.</li>
-                                <li><strong>Drift and ARIMA:</strong> classical time-series baselines.</li>
-                                <li><strong>Ridge and XGBoost:</strong> linear and tree models on engineered price features.</li>
-                                <li><strong>RNN, LSTM and Transformer:</strong> sequence models, averaged over 3 seeds.</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4>Choose on validation. Open the holdout once.</h4>
-                            <p>Walk-forward validation over 2018 to 2024 with rolling training windows, then a single run of the
-                                price-only models on 438 holdout days from January 2025 to September 2026 with every setting frozen. Macro values
-                                are used only from dates before each forecast day.</p>
-                            <div class="finding">No model beat Random Walk on the holdout.<small>All 21 model and horizon
-                                    comparisons had a higher RMSE than Random Walk.</small></div>
-                            <table class="forecast-results">
+                    
+                    <div class="finding">No model beat Random Walk on the holdout.<small>All 21 model and horizon
+                                    comparisons had a higher RMSE than Random Walk on 438 holdout days.</small></div>
+<div class="tags"><span>Python</span><span>PyTorch</span><span>XGBoost</span><span>statsmodels</span><span>scikit-learn</span><span>Walk-forward validation</span></div>
+<a class="button" href="https://github.com/chetsada-phu/usd-thb-forecasting"
+                        target="_blank" rel="noopener">View repository <svg class="link-arrow" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M7 17 17 7M7 7h10v10" />
+                        </svg></a>
+</div>
+<div class="project-side">
+<table class="forecast-results">
                                 <caption>Holdout RMSE against Random Walk · Positive is worse</caption>
                                 <thead><tr><th scope="col">Model</th><th scope="col">1 day</th><th scope="col">5 days</th><th scope="col">20 days</th></tr></thead>
                                 <tbody>
@@ -379,14 +385,28 @@
                                     <tr><th scope="row">Ridge</th><td>+3.0%</td><td>+10.3%</td><td>+28.1%</td></tr>
                                 </tbody>
                             </table>
+</div>
+<details>
+                        <summary>Validation results, implementation, and limitations</summary>
+<h4>What was compared</h4>
+                            <p>Daily data from 2012 to September 2026. Exchange-rate history alone, then with interest-rate
+                                and inflation differentials, Brent oil and VIX added.</p>
+                            <ul class="model-list">
+                                <li><strong>Random Walk:</strong> the future rate equals the latest one; the baseline to beat.</li>
+                                <li><strong>Drift and ARIMA:</strong> classical time-series baselines.</li>
+                                <li><strong>Ridge and XGBoost:</strong> linear and tree models on engineered price features.</li>
+                                <li><strong>RNN, LSTM and Transformer:</strong> sequence models, averaged over 3 seeds.</li>
+                            </ul>
+<h4>Choose on validation. Open the holdout once.</h4>
+                            <p>Walk-forward validation over 2018 to 2024 with rolling training windows, then a single run of the
+                                price-only models on 438 holdout days from January 2025 to September 2026 with every setting frozen. Macro values
+                                are used only from dates before each forecast day.</p>
+                            
+                            
                             <p><strong>What I learned:</strong> more complex models and extra economic inputs did not
                                 improve on the simple baseline. Checking data timing and opening the holdout only once
                                 told me more than adding models did.</p>
-                        </div>
-                    </div>
-                    <div class="tags"><span>Python</span><span>PyTorch</span><span>XGBoost</span><span>statsmodels</span><span>scikit-learn</span><span>Walk-forward validation</span></div>
-                    <details>
-                        <summary>Validation results, implementation, and limitations</summary>
+
                         <p><strong>Validation:</strong> no model beat Random Walk by a statistically significant margin in
                             2018 to 2024. Adding the macro inputs did not meaningfully improve any model.</p>
                         <p><strong>Implementation:</strong> one notebook with leakage checks, Diebold-Mariano tests and
@@ -395,24 +415,28 @@
                         <p><strong>Limitations:</strong> exploratory charts included the holdout period, many models were
                             compared without a multiple-testing correction, and Thai CPI release timing is an assumption.
                             The results do not show that the rate cannot be forecast, and are not trading advice.</p>
-                    </details><a class="button" href="https://github.com/chetsada-phu/usd-thb-forecasting"
-                        target="_blank" rel="noopener">View repository <svg class="link-arrow" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                            stroke-linejoin="round" aria-hidden="true" focusable="false">
-                            <path d="M7 17 17 7M7 7h10v10" />
-                        </svg></a>
-                </article>
+                    </details>
+</article>
                 <article class="project" id="store-sales-forecasting">
-                    <div class="type">Kaggle project · Corporación Favorita</div>
+<div class="project-main">
+<div class="type">Kaggle project · Corporación Favorita</div>
                     <h3>Store sales forecasting</h3>
                     <p>Forecasting 16 days of daily sales for 1,782 series (54 stores × 33 product families) from
                         about 3 million rows of history, scored with RMSLE.</p>
                     <div class="finding">0.3806 RMSLE on an untouched hold-out<small>Recursive LightGBM, compared with
                             0.4281 for the seasonal-naive baseline. Public leaderboard score: 0.39653.</small></div>
-                    <div class="forecast-columns">
-                        <div>
-                            <h4>Four models, one information rule</h4>
-                            <table class="forecast-results sales-results">
+                    
+                    <div class="tags"><span>LightGBM</span><span>Ridge</span><span>Recursive forecasting</span><span>Temporal
+                            validation</span></div>
+<a class="button" href="https://github.com/chetsada-phu/store-sales-time-series-forecasting"
+                        target="_blank" rel="noopener">View repository <svg class="link-arrow" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M7 17 17 7M7 7h10v10" />
+                        </svg></a>
+</div>
+<div class="project-side">
+<table class="forecast-results sales-results">
                                 <caption>RMSLE · Lower is better</caption>
                                 <thead><tr><th scope="col">Method</th><th scope="col">3-fold mean</th><th scope="col">Hold-out</th></tr></thead>
                                 <tbody>
@@ -422,9 +446,11 @@
                                     <tr><th scope="row">LightGBM, recursive</th><td><strong>0.3847</strong></td><td><strong>0.3806</strong></td></tr>
                                 </tbody>
                             </table>
-                        </div>
-                        <div>
-                            <h4>Validation, selection, and the final output</h4>
+</div>
+<details>
+                        <summary>Evaluation limitations</summary>
+<h4>Four models, one information rule</h4>
+<h4>Validation, selection, and the final output</h4>
                             <p><strong>Evaluation design:</strong> three rolling origins in 2017, each forecasting the
                                 next 16 days with sales known only up to the origin. Promotions, holidays and calendar
                                 features are known in advance, as they are in the test. A fourth origin (12 June 2017)
@@ -437,35 +463,34 @@
                             <p><strong>Finding:</strong> the ranking held on the hold-out, but the gain over the
                                 baseline shrank from 0.078 in cross-validation to 0.048, so the fold scores are somewhat
                                 optimistic.</p>
-                        </div>
-                    </div>
-                    <div class="tags"><span>LightGBM</span><span>Ridge</span><span>Recursive forecasting</span><span>Temporal
-                            validation</span></div>
-                    <details>
-                        <summary>Evaluation limitations</summary>
+
                         <p>Three folds and one hold-out are a small sample, and the history window, tree count and
                             multi-step strategy were all chosen on the same folds. None of the folds covers the drop
                             after the Sierra school-supplies peak, which is where the test window falls.</p>
                         <p>The promotion field counts promoted items but not discount depth or advertising, and stock
                             caps sales, so observed sales are not unconstrained demand. The leaderboard score is public
                             and the competition is ongoing, so it is not a final ranking.</p>
-                    </details><a class="button" href="https://github.com/chetsada-phu/store-sales-time-series-forecasting"
+                    </details>
+</article>
+                <article class="project" id="retail-forecasting">
+<div class="project-main">
+<div class="type">Kaggle project · Retail</div>
+                    <h3>Retail sales forecasting</h3>
+                    <p>Forecasting 90 days of sales for 500 store-item series using 913,000 historical records.</p>
+                    <div class="finding">5.939 mean validation MAE<small>LightGBM + seasonal blend, compared with 6.152
+                            for standalone LightGBM.</small></div>
+                    
+                    <div class="tags"><span>LightGBM</span><span>Ridge</span><span>Seasonality</span><span>Temporal
+                            validation</span></div>
+<a class="button" href="https://github.com/chetsada-phu/retail-sales-forecasting"
                         target="_blank" rel="noopener">View repository <svg class="link-arrow" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                             stroke-linejoin="round" aria-hidden="true" focusable="false">
                             <path d="M7 17 17 7M7 7h10v10" />
                         </svg></a>
-                </article>
-                <article class="project" id="retail-forecasting">
-                    <div class="type">Kaggle project · Retail</div>
-                    <h3>Retail sales forecasting</h3>
-                    <p>Forecasting 90 days of sales for 500 store-item series using 913,000 historical records.</p>
-                    <div class="finding">5.939 mean validation MAE<small>LightGBM + seasonal blend, compared with 6.152
-                            for standalone LightGBM.</small></div>
-                    <div class="forecast-columns">
-                        <div>
-                            <h4>Six models, from baselines to a blend</h4>
-                            <table class="forecast-results sales-results">
+</div>
+<div class="project-side">
+<table class="forecast-results sales-results">
                                 <caption>Mean local validation MAE · Lower is better</caption>
                                 <thead><tr><th scope="col">Method</th><th scope="col">MAE</th></tr></thead>
                                 <tbody>
@@ -477,9 +502,11 @@
                                     <tr><th scope="row">50:50 LightGBM + seasonal</th><td><strong>5.939</strong></td></tr>
                                 </tbody>
                             </table>
-                        </div>
-                        <div>
-                            <h4>Validation, features, and the final output</h4>
+</div>
+<details>
+                        <summary>Evaluation limitations</summary>
+<h4>Six models, from baselines to a blend</h4>
+<h4>Validation, features, and the final output</h4>
                             <p><strong>Evaluation design:</strong> eight expanding-window origins across 2015–2016,
                                 each predicting 90 days. Compared mean local validation MAE; January–March 2017 was a
                                 diagnostic comparison, not an untouched holdout.</p>
@@ -489,25 +516,15 @@
                                 Local rerun checks covered test-ID matching, uniqueness, and finite nonnegative predictions.</p>
                             <p><strong>Finding:</strong> the fixed 50:50 LightGBM–seasonal blend had the lowest mean
                                 validation MAE, 3.46% below standalone LightGBM.</p>
-                        </div>
-                    </div>
-                    <div class="tags"><span>LightGBM</span><span>Ridge</span><span>Seasonality</span><span>Temporal
-                            validation</span></div>
-                    <details>
-                        <summary>Evaluation limitations</summary>
+
                         <p>Validation was reused during development after 2017 diagnostics had been inspected. The
                             seasonal trend uses a linear branch during validation and quadratic fitting with the longer
                             final history; independent confirmation requires a new untouched period.</p>
                         <p>Final forecast actuals are unavailable. Observed sales may differ from unconstrained demand.
                             Prediction intervals, promotion/price/stock data, and replenishment-cost evaluation are not
                             available. These are local validation MAE results, not Kaggle leaderboard scores.</p>
-                    </details><a class="button" href="https://github.com/chetsada-phu/retail-sales-forecasting"
-                        target="_blank" rel="noopener">View repository <svg class="link-arrow" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                            stroke-linejoin="round" aria-hidden="true" focusable="false">
-                            <path d="M7 17 17 7M7 7h10v10" />
-                        </svg></a>
-                </article>
+                    </details>
+</article>
             </div>
         </section>
 
