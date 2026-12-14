@@ -204,11 +204,11 @@ class PortfolioTests(unittest.TestCase):
         html = (ROOT / 'index.html').read_text()
         research = html.split('id="research">', 1)[1].split('</section>', 1)[0]
         visible = research.split('<details>', 1)[0]
-        for model in ('Random Walk', 'XGBoost', 'RNN', 'LSTM', 'Transformer', 'Chronos Bolt', 'TimesFM'):
+        for model in ('Random Walk', 'Drift', 'ARIMA', 'Ridge', 'XGBoost', 'RNN', 'LSTM', 'Transformer'):
             self.assertIn(model, visible)
-        self.assertIn('selected using validation RMSE', visible)
-        self.assertIn('Test RMSE', visible)
-        for value in ('0.125773', '0.128986', '0.129301'):
+        self.assertIn('Open the holdout once', visible)
+        self.assertIn('No model beat Random Walk', visible)
+        for value in ('+0.2%', '+19.7%', '438 holdout days'):
             self.assertIn(value, visible)
         self.assertNotIn('Two different settings', research)
 

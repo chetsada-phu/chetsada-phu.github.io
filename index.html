@@ -339,65 +339,62 @@
                     <div class="eyebrow">Featured academic project · Financial time series</div>
                     <h2>Putting baselines to the test.</h2>
                 </div>
-                <p>Can machine learning and macroeconomic context improve on using today’s exchange rate as the next prediction?</p>
+                <p>Can machine learning and macroeconomic context improve on simply using today’s exchange rate as the forecast?</p>
             </div>
             <div class="projects forecast-projects">
                 <article class="project">
-                    <div class="type">USD/THB · Model comparison · Rolling evaluation</div>
+                    <div class="type">USD/THB · Model comparison · Walk-forward evaluation</div>
                     <h3>USD/THB forecasting</h3>
-                    <p>I compared seven approaches to predict the next observed USD/THB exchange rate, testing both
-                        exchange-rate history alone and additional economic indicators.</p>
+                    <p>I tested whether statistical, machine learning and neural models can forecast the USD/THB rate
+                        1, 5 and 20 trading days ahead better than assuming it will not change.</p>
                     <div class="forecast-columns">
                         <div>
-                            <h4>Two experiments</h4>
-                            <p><strong>Univariate:</strong> exchange-rate history only.<br>
-                                <strong>Multivariate:</strong> exchange-rate history plus interest-rate and inflation
-                                differentials, Brent oil prices, and VIX. Random Walk and the pretrained models remain
-                                univariate references.</p>
-                            <h4>Seven models, different assumptions</h4>
+                            <h4>What was compared</h4>
+                            <p>Daily data from 2012 to September 2026. Exchange-rate history alone, then with interest-rate
+                                and inflation differentials, Brent oil and VIX added.</p>
                             <ul class="model-list">
-                                <li><strong>Random Walk:</strong> the next rate equals the latest observed rate; the baseline to beat.</li>
-                                <li><strong>XGBoost:</strong> gradient-boosted trees for nonlinear relationships in the input features.</li>
-                                <li><strong>RNN:</strong> a recurrent network for learning patterns across sequential observations.</li>
-                                <li><strong>LSTM:</strong> a gated recurrent network designed to retain and forget information over time.</li>
-                                <li><strong>Transformer:</strong> an attention-based sequence model.</li>
-                                <li><strong>Chronos Bolt:</strong> a pretrained time-series model used without fine-tuning.</li>
-                                <li><strong>TimesFM:</strong> a second pretrained time-series model used without fine-tuning.</li>
+                                <li><strong>Random Walk:</strong> the future rate equals the latest one; the baseline to beat.</li>
+                                <li><strong>Drift and ARIMA:</strong> classical time-series baselines.</li>
+                                <li><strong>Ridge and XGBoost:</strong> linear and tree models on engineered price features.</li>
+                                <li><strong>RNN, LSTM and Transformer:</strong> sequence models, averaged over 3 seeds.</li>
                             </ul>
                         </div>
                         <div>
-                            <h4>Select on validation. Evaluate on test.</h4>
-                            <p>Used 689 observations from January 2024 to September 2026, with 501-observation rolling
-                                training windows, 103 validation targets, and 85 test targets. Scalers were fitted inside
-                                each window; XGBoost and neural models were refitted at each forecast origin.</p>
-                            <div class="finding">RNN was selected using validation RMSE.<small>Hyperparameters and model
-                                    choice were fixed before test evaluation; test rankings were not used to select a replacement.</small></div>
+                            <h4>Choose on validation. Open the holdout once.</h4>
+                            <p>Walk-forward validation over 2018 to 2024 with rolling training windows, then a single run of the
+                                price-only models on 438 holdout days from January 2025 to September 2026 with every setting frozen. Macro values
+                                are used only from dates before each forecast day.</p>
+                            <div class="finding">No model beat Random Walk on the holdout.<small>All 21 model and horizon
+                                    comparisons had a higher RMSE than Random Walk.</small></div>
                             <table class="forecast-results">
-                                <caption>Test RMSE · THB per USD · Lower is better</caption>
-                                <thead><tr><th scope="col">Experiment</th><th scope="col">Random Walk</th><th scope="col">Selected RNN</th></tr></thead>
+                                <caption>Holdout RMSE against Random Walk · Positive is worse</caption>
+                                <thead><tr><th scope="col">Model</th><th scope="col">1 day</th><th scope="col">5 days</th><th scope="col">20 days</th></tr></thead>
                                 <tbody>
-                                    <tr><th scope="row">Univariate</th><td>0.125773</td><td>0.128986</td></tr>
-                                    <tr><th scope="row">Multivariate</th><td>0.125773</td><td>0.129301</td></tr>
+                                    <tr><th scope="row">ARIMA</th><td>+0.2%</td><td>+0.1%</td><td>+0.4%</td></tr>
+                                    <tr><th scope="row">Drift</th><td>+0.0%</td><td>+0.2%</td><td>+0.9%</td></tr>
+                                    <tr><th scope="row">XGBoost</th><td>+0.4%</td><td>+1.6%</td><td>+6.7%</td></tr>
+                                    <tr><th scope="row">LSTM</th><td>+1.7%</td><td>+1.7%</td><td>+8.4%</td></tr>
+                                    <tr><th scope="row">RNN</th><td>+4.4%</td><td>+1.0%</td><td>+13.4%</td></tr>
+                                    <tr><th scope="row">Transformer</th><td>+3.6%</td><td>+7.6%</td><td>+19.7%</td></tr>
+                                    <tr><th scope="row">Ridge</th><td>+3.0%</td><td>+10.3%</td><td>+28.1%</td></tr>
                                 </tbody>
                             </table>
-                            <p><strong>What I learned:</strong> RNN had the best validation RMSE in both experiments, but
-                                did not beat Random Walk on test RMSE. More complexity and additional inputs did not
-                                guarantee better out-of-sample performance.</p>
+                            <p><strong>What I learned:</strong> more complex models and extra economic inputs did not
+                                improve on the simple baseline. Checking data timing and opening the holdout only once
+                                told me more than adding models did.</p>
                         </div>
                     </div>
-                    <div class="tags"><span>Python</span><span>PyTorch</span><span>XGBoost</span><span>Chronos Bolt</span><span>TimesFM</span><span>Rolling validation</span></div>
+                    <div class="tags"><span>Python</span><span>PyTorch</span><span>XGBoost</span><span>statsmodels</span><span>scikit-learn</span><span>Walk-forward validation</span></div>
                     <details>
                         <summary>Validation results, implementation, and limitations</summary>
-                        <p><strong>Validation RMSE:</strong> univariate RNN 0.180181 versus Random Walk 0.181736;
-                            multivariate RNN 0.178708 versus Random Walk 0.181736. Settings were chosen on aggregate
-                            validation RMSE. Earlier actual observations could enter later rolling windows once observed.</p>
-                        <p><strong>Implementation:</strong> separate univariate and multivariate notebooks, window-local
-                            scaling, rolling refits, and pinned pretrained checkpoints. Figures are retained notebook
-                            results, not a fresh full rerun of the public copies.</p>
-                        <p><strong>Limitations:</strong> the test period was revised after earlier 2026 results had been
-                            inspected, so it is not an untouched final holdout. Macro publication timing and
-                            foundation-model pretraining overlap are unverified. Small differences do not establish
-                            statistical significance or trading profitability.</p>
+                        <p><strong>Validation:</strong> no model beat Random Walk by a statistically significant margin in
+                            2018 to 2024. Adding the macro inputs did not meaningfully improve any model.</p>
+                        <p><strong>Implementation:</strong> one notebook with leakage checks, Diebold-Mariano tests and
+                            block bootstrap intervals. XGBoost was changed to predict the price change after its first
+                            version failed on validation.</p>
+                        <p><strong>Limitations:</strong> exploratory charts included the holdout period, many models were
+                            compared without a multiple-testing correction, and Thai CPI release timing is an assumption.
+                            The results do not show that the rate cannot be forecast, and are not trading advice.</p>
                     </details><a class="button" href="https://github.com/chetsada-phu/usd-thb-forecasting"
                         target="_blank" rel="noopener">View repository <svg class="link-arrow" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
