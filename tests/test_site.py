@@ -86,7 +86,7 @@ class PortfolioTests(unittest.TestCase):
             self.assertIn(section, self.page.ids)
 
     def test_hackathons_precede_internship_and_projects(self):
-        sections = ('wins', 'experience', 'personal', 'research', 'about', 'technologies', 'contact')
+        sections = ('wins', 'experience', 'research', 'personal', 'about', 'technologies', 'contact')
         positions = [self.page.ids.index(section) for section in sections]
         self.assertEqual(positions, sorted(positions))
 
