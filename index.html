@@ -41,7 +41,7 @@
             </button>
             <div class="navlinks" id="navigation">
                 <a href="#wins">Hackathons</a><a href="#experience">Internship</a>
-                <a href="#personal">Selected work</a><a href="#about">About</a>
+                <a href="#research">Selected work</a><a href="#about">About</a>
                 <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
             </div>
         </nav>
@@ -266,85 +266,6 @@
             </div>
         </section>
 
-        <section class="section" id="personal">
-            <div class="section-head">
-                <div>
-                    <div class="eyebrow">Selected work · Independent projects</div>
-                    <h2>Ideas, put to work.</h2>
-                </div>
-                <p>Projects that explore the connection between a model's score, the decisions it supports, and the
-                    system around it.</p>
-            </div>
-            <div class="projects">
-                <article class="project">
-<div class="project-main">
-<div class="type">Predictive modeling · Decision design</div>
-                    <h3>Payment fraud risk modeling</h3>
-                    <p>A fraud-scoring prototype that compares rules, Logistic Regression, and XGBoost, then turns risk
-                        scores into approve, review, and decline decisions.</p>
-                    <div class="finding">Evaluation beyond a single score.<small>Chronological splits, Average
-                            Precision, review capacity, and cost analysis.</small></div>
-                    <div class="tags">
-                        <span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>FastAPI</span></div>
-<a href="https://github.com/chetsada-phu/fintech-fraud-detection" target="_blank"
-                        rel="noopener" class="button">View repository <svg class="link-arrow" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                            stroke-linejoin="round" aria-hidden="true" focusable="false">
-                            <path d="M7 17 17 7M7 7h10v10" />
-                        </svg></a>
-</div>
-<div class="project-side">
-<div class="project-visual visual-risk" aria-label="Fraud scoring workflow">
-                        <div class="visual-caption">Risk is a score. Action is a decision.</div>
-                        <p class="visual-note">From transaction data to a decision you can explain.</p>
-                        <div class="decision-path"><span>Transactions<small>past-only features</small></span><span class="path-arrow" aria-hidden="true">→</span><span>Risk model<small>compare & evaluate</small></span><span class="path-arrow" aria-hidden="true">→</span><span>Decision<small>approve / review</small></span></div>
-                    </div>
-</div>
-<details>
-                        <summary>Methods, results, and limitations</summary>
-
-                        <p><strong>My work:</strong> past-only temporal features, model comparison, decision thresholds,
-                            sensitivity analysis, reason codes, and API scoring. The pipeline is covered by 153 tests.
-                        </p>
-                        <p><strong>Finding:</strong> held-out evidence for the challenger was mixed, so it remained
-                            provisional. This is a research prototype, not a deployed bank fraud system.</p>
-                    </details>
-</article>
-                <article class="project">
-<div class="project-main">
-<div class="type">Applied AI · Data access</div>
-                    <h3>Text-to-SQL data assistant</h3>
-                    <p>A Streamlit assistant that imports CSV files into SQLite and uses relevant schema context to
-                        generate SQL for exploring the data.</p>
-                    <div class="finding">Make generated queries easier to inspect.<small>Read-only execution, query
-                            validation, row limits, and automatic repair.</small></div>
-                    <div class="tags"><span>Python</span><span>Streamlit</span><span>SQLite</span><span>LLMs</span>
-                    </div>
-<a href="https://github.com/chetsada-phu/text-to-sql-chatbot" target="_blank"
-                        rel="noopener" class="button">View repository <svg class="link-arrow" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                            stroke-linejoin="round" aria-hidden="true" focusable="false">
-                            <path d="M7 17 17 7M7 7h10v10" />
-                        </svg></a>
-</div>
-<div class="project-side">
-<div class="project-visual visual-query" aria-label="Natural language to SQL workflow">
-                        <div class="visual-caption">Ask a question. Inspect the query.</div>
-                        <div class="query-prompt">“What does the data tell us?”</div>
-                        <div class="query-code"><span>question</span> → schema → SQL → <span>read-only results</span></div>
-                    </div>
-</div>
-<details>
-                        <summary>Methods and scope</summary>
-
-                        <p>I built the CSV ingestion and query workflow with schema retrieval, SELECT/CTE validation, a
-                            repair step, and unit tests. Validation reduces query risk but does not guarantee that an
-                            answer is semantically correct.</p>
-                    </details>
-</article>
-            </div>
-        </section>
-
         <section class="section" id="research">
             <div class="section-head">
                 <div>
@@ -523,6 +444,85 @@
                         <p>Final forecast actuals are unavailable. Observed sales may differ from unconstrained demand.
                             Prediction intervals, promotion/price/stock data, and replenishment-cost evaluation are not
                             available. These are local validation MAE results, not Kaggle leaderboard scores.</p>
+                    </details>
+</article>
+            </div>
+        </section>
+
+        <section class="section" id="personal">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">Selected work · Independent projects</div>
+                    <h2>Ideas, put to work.</h2>
+                </div>
+                <p>Projects that explore the connection between a model's score, the decisions it supports, and the
+                    system around it.</p>
+            </div>
+            <div class="projects">
+                <article class="project">
+<div class="project-main">
+<div class="type">Predictive modeling · Decision design</div>
+                    <h3>Payment fraud risk modeling</h3>
+                    <p>A fraud-scoring prototype that compares rules, Logistic Regression, and XGBoost, then turns risk
+                        scores into approve, review, and decline decisions.</p>
+                    <div class="finding">Evaluation beyond a single score.<small>Chronological splits, Average
+                            Precision, review capacity, and cost analysis.</small></div>
+                    <div class="tags">
+                        <span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>FastAPI</span></div>
+<a href="https://github.com/chetsada-phu/fintech-fraud-detection" target="_blank"
+                        rel="noopener" class="button">View repository <svg class="link-arrow" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M7 17 17 7M7 7h10v10" />
+                        </svg></a>
+</div>
+<div class="project-side">
+<div class="project-visual visual-risk" aria-label="Fraud scoring workflow">
+                        <div class="visual-caption">Risk is a score. Action is a decision.</div>
+                        <p class="visual-note">From transaction data to a decision you can explain.</p>
+                        <div class="decision-path"><span>Transactions<small>past-only features</small></span><span class="path-arrow" aria-hidden="true">→</span><span>Risk model<small>compare & evaluate</small></span><span class="path-arrow" aria-hidden="true">→</span><span>Decision<small>approve / review</small></span></div>
+                    </div>
+</div>
+<details>
+                        <summary>Methods, results, and limitations</summary>
+
+                        <p><strong>My work:</strong> past-only temporal features, model comparison, decision thresholds,
+                            sensitivity analysis, reason codes, and API scoring. The pipeline is covered by 153 tests.
+                        </p>
+                        <p><strong>Finding:</strong> held-out evidence for the challenger was mixed, so it remained
+                            provisional. This is a research prototype, not a deployed bank fraud system.</p>
+                    </details>
+</article>
+                <article class="project">
+<div class="project-main">
+<div class="type">Applied AI · Data access</div>
+                    <h3>Text-to-SQL data assistant</h3>
+                    <p>A Streamlit assistant that imports CSV files into SQLite and uses relevant schema context to
+                        generate SQL for exploring the data.</p>
+                    <div class="finding">Make generated queries easier to inspect.<small>Read-only execution, query
+                            validation, row limits, and automatic repair.</small></div>
+                    <div class="tags"><span>Python</span><span>Streamlit</span><span>SQLite</span><span>LLMs</span>
+                    </div>
+<a href="https://github.com/chetsada-phu/text-to-sql-chatbot" target="_blank"
+                        rel="noopener" class="button">View repository <svg class="link-arrow" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M7 17 17 7M7 7h10v10" />
+                        </svg></a>
+</div>
+<div class="project-side">
+<div class="project-visual visual-query" aria-label="Natural language to SQL workflow">
+                        <div class="visual-caption">Ask a question. Inspect the query.</div>
+                        <div class="query-prompt">“What does the data tell us?”</div>
+                        <div class="query-code"><span>question</span> → schema → SQL → <span>read-only results</span></div>
+                    </div>
+</div>
+<details>
+                        <summary>Methods and scope</summary>
+
+                        <p>I built the CSV ingestion and query workflow with schema retrieval, SELECT/CTE validation, a
+                            repair step, and unit tests. Validation reduces query risk but does not guarantee that an
+                            answer is semantically correct.</p>
                     </details>
 </article>
             </div>

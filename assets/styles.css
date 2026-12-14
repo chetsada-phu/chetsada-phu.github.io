@@ -136,7 +136,7 @@ details strong { color: var(--ink); }
 .experience h2 { margin: 0; }
 .role-title { font-size: 25px; margin-top: 20px; }
 .experience .team-name { font-size: 12px; line-height: 1.7; max-width: 250px; }
-#research { padding-top: 0; }
+#personal { padding-top: 0; }
 #research .project { background: #f1eff8; }
 #research .finding { background: #ffffffb0; }
 .model-list { padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.85; }
