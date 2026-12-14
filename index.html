@@ -294,16 +294,17 @@
 </div>
 <div class="project-side">
 <table class="forecast-results">
-                                <caption>Holdout RMSE against Random Walk · Positive is worse</caption>
+                                <caption>Holdout RMSE in THB per USD · Lower is better · (%) against Random Walk</caption>
                                 <thead><tr><th scope="col">Model</th><th scope="col">1 day</th><th scope="col">5 days</th><th scope="col">20 days</th></tr></thead>
                                 <tbody>
-                                    <tr><th scope="row">ARIMA</th><td>+0.2%</td><td>+0.1%</td><td>+0.4%</td></tr>
-                                    <tr><th scope="row">Drift</th><td>+0.0%</td><td>+0.2%</td><td>+0.9%</td></tr>
-                                    <tr><th scope="row">XGBoost</th><td>+0.4%</td><td>+1.6%</td><td>+6.7%</td></tr>
-                                    <tr><th scope="row">LSTM</th><td>+1.7%</td><td>+1.7%</td><td>+8.4%</td></tr>
-                                    <tr><th scope="row">RNN</th><td>+4.4%</td><td>+1.0%</td><td>+13.4%</td></tr>
-                                    <tr><th scope="row">Transformer</th><td>+3.6%</td><td>+7.6%</td><td>+19.7%</td></tr>
-                                    <tr><th scope="row">Ridge</th><td>+3.0%</td><td>+10.3%</td><td>+28.1%</td></tr>
+                                    <tr><th scope="row">Random Walk</th><td>0.1665</td><td>0.3440</td><td>0.5858</td></tr>
+                                    <tr><th scope="row">Drift</th><td>0.1665 (+0.0%)</td><td>0.3446 (+0.2%)</td><td>0.5911 (+0.9%)</td></tr>
+                                    <tr><th scope="row">ARIMA</th><td>0.1668 (+0.2%)</td><td>0.3443 (+0.1%)</td><td>0.5881 (+0.4%)</td></tr>
+                                    <tr><th scope="row">XGBoost</th><td>0.1671 (+0.4%)</td><td>0.3495 (+1.6%)</td><td>0.6248 (+6.7%)</td></tr>
+                                    <tr><th scope="row">LSTM</th><td>0.1693 (+1.7%)</td><td>0.3499 (+1.7%)</td><td>0.6351 (+8.4%)</td></tr>
+                                    <tr><th scope="row">RNN</th><td>0.1738 (+4.4%)</td><td>0.3474 (+1.0%)</td><td>0.6643 (+13.4%)</td></tr>
+                                    <tr><th scope="row">Transformer</th><td>0.1725 (+3.6%)</td><td>0.3700 (+7.6%)</td><td>0.7011 (+19.7%)</td></tr>
+                                    <tr><th scope="row">Ridge</th><td>0.1715 (+3.0%)</td><td>0.3794 (+10.3%)</td><td>0.7502 (+28.1%)</td></tr>
                                 </tbody>
                             </table>
 </div>
