@@ -181,6 +181,8 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn('1,782', visible)
         self.assertIn('28,512', store)
         self.assertIn('0.39653', visible)
+        self.assertIn('0.3845', visible)
+        self.assertIn('0.3811', visible)
         self.assertIn('school-supplies', store)
 
     def test_sales_comparison_is_visible_without_expanding(self):

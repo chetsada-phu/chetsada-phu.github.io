@@ -253,12 +253,10 @@
                     <p>I built agentic AI workflows on Databricks for metadata governance and ETL code validation,
                         combining LLM orchestration with deterministic Python and SQL checks.</p>
                     <ul>
-                        <li>Developed metadata profiling and validation workflows that sampled up to 10,000 rows per
-                            column, checked schemas and bilingual metadata, and generated auditable reports.</li>
-                        <li>Built ETL validators covering 12 production rules and eight idempotency patterns, with
-                            SQL-backed investigation and structured findings.</li>
-                        <li>Prototype evaluation reported 60% reductions in token usage and latency, and 65% fewer SQL
-                            Warehouse calls compared with the full-agent approach.</li>
+                        <li>Built Databricks agentic workflows (Python, SQL, LangGraph) that audit table metadata and ETL code, pairing LLM interpretation with deterministic checks (12 rules, 8 idempotency patterns) and generating backup-first remediation SQL.</li>
+                        <li>Designed a metadata-governance system: a supervisor coordinating five specialist agents across six required system fields, data profiling (up to 10,000 sampled rows per column), Thai/English metadata and naming-standard checks.</li>
+                        <li>Benchmarked a hybrid design against a full-agent approach on ETL validation: latency fell from about 25 to 10 seconds, tokens from about 4,500 to 1,800, and SQL calls from 5–8 to 1–3 per request.</li>
+                        <li>Diagnosed LLM outputs that broke the report parser using structured-output controls and MLflow tracing.</li>
                     </ul>
                     <div class="tags"><span>Databricks</span><span>Python /
                             SQL</span><span>LangGraph</span><span>MLflow</span><span>Unity Catalog</span></div>
@@ -345,10 +343,11 @@
                     <h3>Store sales forecasting</h3>
                     <p>Forecasting 16 days of daily sales for 1,782 series (54 stores × 33 product families) from
                         about 3 million rows of history, scored with RMSLE.</p>
-                    <div class="finding">0.3806 RMSLE on an untouched hold-out<small>Recursive LightGBM, compared with
-                            0.4281 for the seasonal-naive baseline. Public leaderboard score: 0.39653.</small></div>
+                    <div class="finding">0.3845 public leaderboard RMSLE<small>A blend of 70% recursive LightGBM and 30%
+                            Chronos-2, a pretrained time series model. LightGBM alone scored 0.39653, and 0.3806 on an
+                            untouched hold-out against 0.4281 for the seasonal-naive baseline.</small></div>
                     
-                    <div class="tags"><span>LightGBM</span><span>Ridge</span><span>Recursive forecasting</span><span>Temporal
+                    <div class="tags"><span>LightGBM</span><span>Ridge</span><span>Chronos-2</span><span>Recursive forecasting</span><span>Temporal
                             validation</span></div>
 <a class="button" href="https://github.com/chetsada-phu/store-sales-time-series-forecasting"
                         target="_blank" rel="noopener">View repository <svg class="link-arrow" viewBox="0 0 24 24"
@@ -365,13 +364,13 @@
                                     <tr><th scope="row">Seasonal-naive baseline</th><td>0.4623</td><td>0.4281</td></tr>
                                     <tr><th scope="row">Ridge, one model per series</th><td>0.4094</td><td>0.3929</td></tr>
                                     <tr><th scope="row">LightGBM, lags ≥ 16</th><td>0.3954</td><td>0.3851</td></tr>
-                                    <tr><th scope="row">LightGBM, recursive</th><td><strong>0.3847</strong></td><td><strong>0.3806</strong></td></tr>
+                                    <tr><th scope="row">LightGBM, recursive</th><td>0.3847</td><td>0.3806</td></tr>
+                                    <tr><th scope="row">70% LightGBM + 30% Chronos-2</th><td><strong>0.3811</strong></td><td>Not scored</td></tr>
                                 </tbody>
                             </table>
 </div>
 <details>
                         <summary>Evaluation limitations</summary>
-<h4>Four models, one information rule</h4>
 <h4>Validation, selection, and the final output</h4>
                             <p><strong>Evaluation design:</strong> three rolling origins in 2017, each forecasting the
                                 next 16 days with sales known only up to the origin. Promotions, holidays and calendar
@@ -381,7 +380,7 @@
                                 before the run. A direct 16-model strategy, XGBoost, Tweedie and Poisson objectives,
                                 ETS blends and several feature sets did not pass it.</p>
                             <p><strong>Deliverable:</strong> a 28,512-row <code>id, sales</code> file that matches the
-                                Kaggle submission row for row. The notebook runs end to end in about 3 minutes.</p>
+                                Kaggle submission row for row. The notebook runs end to end in about 3 minutes using a saved Chronos-2 forecast.</p>
                             <p><strong>Finding:</strong> the ranking held on the hold-out, but the gain over the
                                 baseline shrank from 0.078 in cross-validation to 0.048, so the fold scores are somewhat
                                 optimistic.</p>
@@ -390,7 +389,7 @@
                             multi-step strategy were all chosen on the same folds. None of the folds covers the drop
                             after the Sierra school-supplies peak, which is where the test window falls.</p>
                         <p>The promotion field counts promoted items but not discount depth or advertising, and stock
-                            caps sales, so observed sales are not unconstrained demand. The leaderboard score is public
+                            caps sales, so observed sales are not unconstrained demand. The blend was not scored on the hold-out, and its leaderboard gain is larger than its validation gain for reasons the public data cannot show. The leaderboard score is public
                             and the competition is ongoing, so it is not a final ranking.</p>
                     </details>
 </article>
