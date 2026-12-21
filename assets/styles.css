@@ -113,7 +113,7 @@ details strong { color: var(--ink); }
 .gallery-diagram, .gallery-poster, .gallery-app { object-fit: contain; }
 
 .section.tint { padding: 43px; border: 1px solid #dfd8f0; background: var(--pale); border-radius: 14px; }
-.experience { display: grid; grid-template-columns: .85fr 1.4fr; gap: 70px; }
+.experience { display: grid; grid-template-columns: 1.1fr 1.4fr; gap: 56px; }
 .experience h3 { font-size: 26px; }
 .experience p, .experience li { font-size: 15px; color: var(--muted); }
 .experience ul { padding-left: 17px; }
@@ -252,3 +252,6 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px
     .profile-photo { width: 60px; height: 60px; border-radius: 18px; }
     h1 { font-size: 26px; }
 }
+.kbtg-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
+.kbtg-photos a { display: block; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.kbtg-photo { display: block; width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; border-radius: 5px; }

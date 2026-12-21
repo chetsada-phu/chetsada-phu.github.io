@@ -85,8 +85,8 @@ class PortfolioTests(unittest.TestCase):
         for section in ('main', 'personal', 'research', 'wins', 'experience', 'about', 'technologies', 'contact'):
             self.assertIn(section, self.page.ids)
 
-    def test_hackathons_precede_internship_and_projects(self):
-        sections = ('wins', 'experience', 'research', 'personal', 'about', 'technologies', 'contact')
+    def test_internship_precedes_hackathons_and_projects(self):
+        sections = ('experience', 'wins', 'research', 'personal', 'about', 'technologies', 'contact')
         positions = [self.page.ids.index(section) for section in sections]
         self.assertEqual(positions, sorted(positions))
 
@@ -161,13 +161,13 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn('5.939', html)
         self.assertIn('6.152', html)
 
-    def test_store_sales_project_follows_usd_thb(self):
+    def test_store_sales_project_precedes_usd_thb(self):
         html = (ROOT / 'index.html').read_text()
         self.assertIn('https://github.com/chetsada-phu/store-sales-time-series-forecasting', html)
         store = html.split('id="store-sales-forecasting">', 1)[1].split('</article>', 1)[0]
         visible = store.split('<details>', 1)[0]
-        self.assertLess(html.index('<h3>USD/THB forecasting</h3>'), html.index('<h3>Store sales forecasting</h3>'))
-        self.assertLess(html.index('<h3>Store sales forecasting</h3>'), html.index('<h3>Retail sales forecasting</h3>'))
+        self.assertLess(html.index('<h3>Store sales forecasting (Favorita)</h3>'), html.index('<h3>USD/THB forecasting</h3>'))
+        self.assertLess(html.index('<h3>USD/THB forecasting</h3>'), html.index('<h3>Retail sales forecasting</h3>'))
         for method, folds, holdout in (
             ('Seasonal-naive baseline', '0.4623', '0.4281'),
             ('Ridge, one model per series', '0.4094', '0.3929'),
@@ -205,7 +205,8 @@ class PortfolioTests(unittest.TestCase):
     def test_forecasting_models_are_visible_without_expanding(self):
         html = (ROOT / 'index.html').read_text()
         research = html.split('id="research">', 1)[1].split('</section>', 1)[0]
-        visible = research.split('<details>', 1)[0]
+        visible = research.split('id="retail-forecasting"', 1)[0]
+        visible = visible.split('<h3>USD/THB forecasting</h3>', 1)[1].split('<details>', 1)[0]
         for model in ('Random Walk', 'Drift', 'ARIMA', 'Ridge', 'XGBoost', 'RNN', 'LSTM', 'Transformer'):
             self.assertIn(model, visible)
         self.assertIn('Open the holdout once', research)
