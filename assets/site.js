@@ -49,3 +49,15 @@ if ('IntersectionObserver' in window) {
     }, { rootMargin: '-15% 0px -60% 0px', threshold: 0 });
     sections.forEach((section) => observer.observe(section));
 }
+
+const themeToggle = document.querySelector('.theme-toggle');
+if (themeToggle) {
+    const root = document.documentElement;
+    themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    themeToggle.addEventListener('click', () => {
+        const dark = root.dataset.theme !== 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        themeToggle.setAttribute('aria-pressed', String(dark));
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    });
+}

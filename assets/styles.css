@@ -264,3 +264,26 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px
 .kbtg-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
 .kbtg-photos a { display: block; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
 .kbtg-photo { display: block; width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; border-radius: 5px; }
+
+.theme-toggle { display: none; }
+.js .theme-toggle { display: inline-grid; place-items: center; order: 1; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: transparent; cursor: pointer; }
+.theme-toggle svg { width: 17px; height: 17px; }
+.navlinks { margin-left: auto; }
+.icon-sun, [data-theme="dark"] .icon-moon { display: none; }
+[data-theme="dark"] .icon-sun { display: block; }
+@media (max-width: 600px) {
+    .js .theme-toggle { order: 0; margin-left: auto; margin-right: 8px; }
+    .js .navlinks { margin-left: 0; }
+}
+
+[data-theme="dark"] { color-scheme: dark; --ink: #eceaf6; --muted: #bfbcd0; --blue: #b0a3ff; --pale: #26233a; --paper: #14131c; --line: #36334c; --gold: #e8b684; --teal: #6fc0b8; }
+[data-theme="dark"] header { background: #14131cf2; }
+[data-theme="dark"] :is(.project, .award, .technology-list li, .technology-list.languages li, .skip:focus) { background: #1c1b27; }
+[data-theme="dark"] #research .project { background: #1c1b27; }
+[data-theme="dark"] :is(.finding, #research .finding, .tags span) { background: #262438; border-color: var(--line); }
+[data-theme="dark"] .finding { border-left-color: #8d7ee0; }
+[data-theme="dark"] .tags span { color: var(--muted); }
+[data-theme="dark"] .section.tint { border-color: var(--line); }
+[data-theme="dark"] .badge { background: #35271d; }
+[data-theme="dark"] .button:hover { border-color: #5b5290; }
+[data-theme="dark"] .primary, [data-theme="dark"] .primary:hover { background: #5140be; border-color: #5140be; color: white; }
