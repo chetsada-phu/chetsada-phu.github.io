@@ -38,7 +38,7 @@ nav { display: flex; min-height: 76px; align-items: center; justify-content: spa
 .navlinks a { text-decoration: none; transition: color .15s; }
 .navlinks a[aria-current] { color: var(--blue); }
 .navlinks .nav-contact { color: var(--ink); }
-.nav-contact span { color: var(--blue); }
+.nav-contact svg { color: var(--blue); }
 .menu-toggle { display: none; }
 
 .hero { padding: 64px 0 44px; border-bottom: 1px solid var(--line); }
@@ -83,6 +83,11 @@ h3 { font-size: 25px; font-weight: 500; line-height: 1.25; letter-spacing: -.8px
 .project-main, .project-side { min-width: 0; }
 .project h4 { margin: 24px 0 10px; font-size: 18px; font-weight: 500; line-height: 1.4; }
 .project-main > .button { margin-top: 20px; padding: 0; border: 0; border-radius: 0; font-size: 12px; color: var(--blue); }
+.demo-shots { margin: 0; }
+.forecast-results + .demo-shots { margin-top: 18px; }
+.demo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.demo-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.demo-shots figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; }
 .finding { padding: 15px 17px; background: #f6f4fc; border-radius: 6px; border-left: 2px solid #a99bdf; color: var(--blue); font-size: 13px; font-weight: 700; margin: 18px 0 6px; }
 .finding small { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; font-weight: 400; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 17px 0 4px; }
@@ -126,7 +131,6 @@ details strong { color: var(--ink); }
 .experience h2 { margin: 0; }
 .role-title { font-size: 25px; margin-top: 20px; }
 .experience .team-name { font-size: 12px; line-height: 1.7; max-width: 250px; }
-#personal { padding-top: 0; }
 #research .project { background: #f1eff8; }
 #research .finding { background: #ffffffb0; }
 .model-list { padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.85; }
@@ -137,10 +141,6 @@ details strong { color: var(--ink); }
 .forecast-results th, .forecast-results td { padding: 10px 6px; border-bottom: 1px solid var(--line); text-align: right; }
 .forecast-results th:first-child { text-align: left; }
 .forecast-results thead th { font-size: 11px; color: var(--blue); }
-@media (min-width: 801px) {
-    .projects.paired-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .paired-projects .project { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 800px) {
 }
 @media (max-width: 360px) {

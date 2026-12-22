@@ -82,11 +82,11 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn(self.page.menu['aria-controls'], self.page.ids)
 
     def test_all_portfolio_sections_remain(self):
-        for section in ('main', 'personal', 'research', 'wins', 'experience', 'about', 'technologies', 'contact'):
+        for section in ('main', 'research', 'wins', 'experience', 'about', 'technologies', 'contact'):
             self.assertIn(section, self.page.ids)
 
     def test_internship_precedes_hackathons_and_projects(self):
-        sections = ('experience', 'wins', 'research', 'personal', 'about', 'technologies', 'contact')
+        sections = ('experience', 'wins', 'research', 'about', 'technologies', 'contact')
         positions = [self.page.ids.index(section) for section in sections]
         self.assertEqual(positions, sorted(positions))
 

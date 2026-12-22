@@ -42,7 +42,7 @@
             <div class="navlinks" id="navigation">
                 <a href="#experience">Internship</a><a href="#wins">Hackathons</a>
                 <a href="#research">Selected work</a><a href="#about">About</a>
-                <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+                <a class="nav-contact" href="#contact">Let’s talk <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg></a>
             </div>
         </nav>
     </header>
@@ -128,15 +128,21 @@
                         rel="noopener"><img class="photo" src="assets/hackathon/HaiChatGenMa/team-prize-board.jpg"
                             alt="Our team holding the Aihack Thailand 2026 AUC Leaderboard Top 10 prize board" loading="lazy"></a>
                     <div class="card-body">
-                        <div class="badge">6th of 102 · Aihack Thailand 2026 Final</div>
+                        <div class="badge">6th of 102 · Top 10 AUC prize · Aihack Thailand 2026</div>
                         <h3>HaiChatGenMa</h3>
                         <div class="sub">24-month credit default prediction · December 2026</div>
-                        <p>Predicting loan default on a hidden test set, scored by AUC. I led the team and coordinated runs and
-                            blends across six in-context tabular foundation models.</p>
-                        <div class="metric">0.7665 private AUC · AUC Leaderboard Top 10 prize</div>
+                        <p>Predicting 24-month loan default, scored by AUC. I led a five-person team, and we compared six
+                            tabular foundation models against a LightGBM baseline on 54k accounts.</p>
+                        <div class="metric">0.7665 private AUC (Gini 0.533)</div>
                         <div class="tags"><span>Tabular foundation models</span><span>Rank blending</span><span>Credit risk</span></div>
                         <details>
                             <summary>Read project notes</summary>
+                            <p>A rank blend of Causilo and Kumo-Tabular raised public-leaderboard AUC from 0.737 to
+                                0.768. Gains came mainly from balance-trend and interest-to-principal features
+                                (+0.012 CV AUC) and from the foundation models.</p>
+                            <p>In a five-fold out-of-fold check, the Causilo ensemble had a KS of 0.38. A single Causilo
+                                model's predicted default rates were within 0.4 percentage points of observed rates
+                                across deciles (ECE 0.004).</p>
                             <p>We compared Causilo, Kumo-Tabular, LimiX-2, TabPFN-3.5, TabICLv2 and TabDPT. Our final files put about
                                 84% of the weight on Causilo 1.5, plus tree-based members.</p>
                             <p>The outside-account score (built from 76k earlier-failed accounts) raised single-model
@@ -195,12 +201,15 @@
                         <p>Using engine audio to distinguish normal and abnormal combustion. I worked on audio
                             preparation, spectrogram features, and classifier training and evaluation.</p>
                         <div class="metric">93.29% evaluation accuracy</div>
-                        <div class="tags"><span>Librosa</span><span>Spectrograms</span><span>Audio ML</span></div>
+                        <div class="tags"><span>Librosa</span><span>Spectrograms</span><span>Audio ML</span><span>Audio Spectrogram Transformer</span></div>
                         <details>
                             <summary>Read project notes</summary>
-                            <p>Engine audio collected through a proof of concept with Toyota K. Motors produced more
-                                than 1,500 spectrogram samples. Accuracy describes the documented evaluation dataset,
-                                rather than an independently validated production diagnostic.</p>
+                            <p>Engine audio collected through field research with Toyota K. Motors produced more than
+                                1,500 five-second spectrogram samples. The 93.29% comes from a source-recording split in
+                                a quiet service-bay proof of concept, not a validated production diagnostic.</p>
+                            <p>I extended the prototype with an Audio Spectrogram Transformer. On 111 screenings from
+                                unseen cars it detected 86% of induced faults with 8% false alarms. This is a different
+                                model and test from the 93.29%, so the two numbers can't be compared.</p>
                         </details>
                         <div class="evidence"><a href="assets/hackathon/CatMium/1772477600406.jpeg" target="_blank"
                                 rel="noopener">Winner certificate <svg class="link-arrow" viewBox="0 0 24 24"
@@ -229,18 +238,21 @@
                         rel="noopener"><img class="photo" src="assets/hackathon/C-Canteen/1772477310848.jpeg"
                             alt="C-Canteen team with the CUNEX Hackathon winning trophy and award" loading="lazy"></a>
                     <div class="card-body">
-                        <div class="badge">1st place · CUNEX Hackathon 2024</div>
+                        <div class="badge">1st place · CUNEX Hackathon (Chula × KBTG)</div>
                         <h3>C-Canteen</h3>
                         <div class="sub">Canteen data and operations · Competition held April 2025</div>
                         <p>Connecting ordering data, seller reporting, and occupancy estimation. I contributed data
                             integration, Power BI reporting, and a vision pipeline for seat availability.</p>
                         <div class="metric">2 canteens · 12 stores · 31-table vision scope</div>
-                        <div class="tags"><span>MongoDB</span><span>Power BI</span><span>YOLOv8</span></div>
+                        <div class="tags"><span>MongoDB</span><span>Power BI</span><span>YOLOv8x-seg</span></div>
                         <details>
                             <summary>Read project notes</summary>
-                            <p>The one-month pilot recorded THB 10,570 in revenue. That is a pilot outcome, not a claim
-                                that the dashboard caused the revenue. Occupancy estimation was evaluated within a
-                                31-table canteen scope.</p>
+                            <p>Occupancy and seat availability across 31 tables came from 3 CCTV cameras, using
+                                YOLOv8x-seg and focus-point logic. The one-month pilot recorded THB 10,570 in revenue,
+                                which is a pilot outcome and not proof that the dashboard caused it.</p>
+                            <p>After the competition, I fine-tuned YOLOv8s-seg for person segmentation with a time-based
+                                train/test split to reduce frame leakage. Mask mAP@0.5 rose from 0.71 to 0.92, with a
+                                headcount MAE of 2.4 people per image on 14 held-out images.</p>
                         </details>
                         <div class="evidence"><a href="assets/hackathon/C-Canteen/1772477361871.jpeg" target="_blank"
                                 rel="noopener">Participation certificate <svg class="link-arrow" viewBox="0 0 24 24"
@@ -272,9 +284,11 @@
         <section class="section" id="research">
             <div class="section-head">
                 <div>
-                    <div class="eyebrow">Featured academic project · Financial time series</div>
-                    <h2>Putting baselines to the test.</h2>
+                    <div class="eyebrow">Selected work · Independent projects</div>
+                    <h2>Ideas, put to work.</h2>
                 </div>
+                <p>Projects that explore the connection between a model's score, the decisions it supports, and the
+                    system around it.</p>
             </div>
             <div class="projects forecast-projects">
                 <article class="project" id="store-sales-forecasting">
@@ -450,44 +464,57 @@
                             available. These are local validation MAE results, not Kaggle leaderboard scores.</p>
                     </details>
 </article>
-            </div>
-        </section>
-
-        <section class="section" id="personal">
-            <div class="section-head">
-                <div>
-                    <div class="eyebrow">Selected work · Independent projects</div>
-                    <h2>Ideas, put to work.</h2>
-                </div>
-                <p>Projects that explore the connection between a model's score, the decisions it supports, and the
-                    system around it.</p>
-            </div>
-            <div class="projects paired-projects">
                 <article class="project">
 <div class="project-main">
 <div class="type">Predictive modeling · Decision design</div>
                     <h3>Payment fraud risk modeling</h3>
-                    <p>A fraud-scoring prototype that compares rules, Logistic Regression, and XGBoost, then turns risk
-                        scores into approve, review, and decline decisions.</p>
-                    <div class="finding">Evaluation beyond a single score.<small>Chronological splits, Average
-                            Precision, review capacity, and cost analysis.</small></div>
+                    <p>A fraud decisioning pipeline on IEEE-CIS data. A LightGBM model scores each card-not-present
+                        payment, and a FastAPI service returns approve, review or decline with reason codes.</p>
+                    <div class="finding">0.215 test PR-AUC, against 0.034 for random ranking<small>95% CI 0.193 to 0.240.
+                            The serving model uses 20 fields a caller can supply. The 99,546-transaction test set comes
+                            later in time and was scored once.</small></div>
                     <div class="tags">
-                        <span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>FastAPI</span></div>
-<a href="https://github.com/chetsada-phu/fintech-fraud-detection" target="_blank"
+                        <span>Python</span><span>LightGBM</span><span>scikit-learn</span><span>FastAPI</span></div>
+<a href="https://github.com/chetsada-phu/payment-fraud-decisioning" target="_blank"
                         rel="noopener" class="button">View repository <svg class="link-arrow" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                             stroke-linejoin="round" aria-hidden="true" focusable="false">
                             <path d="M7 17 17 7M7 7h10v10" />
                         </svg></a>
 </div>
+<div class="project-side">
+<table class="forecast-results">
+                                <caption>Test set, serving features · Higher is better</caption>
+                                <thead><tr><th scope="col">Method</th><th scope="col">PR-AUC</th><th scope="col">ROC-AUC</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Rules</th><td>0.034</td><td>0.466</td></tr>
+                                    <tr><th scope="row">Logistic Regression</th><td>0.160</td><td>0.759</td></tr>
+                                    <tr><th scope="row">XGBoost</th><td>0.204</td><td>0.820</td></tr>
+                                    <tr><th scope="row">LightGBM (served)</th><td><strong>0.215</strong></td><td><strong>0.831</strong></td></tr>
+                                </tbody>
+                            </table>
+                            <figure class="demo-shots">
+                                <div class="demo-pair">
+                                    <a href="assets/demo/fraud-approve.jpg" target="_blank" rel="noopener"><img src="assets/demo/fraud-approve.jpg" alt="Local demo result: approve, risk score 0.0172" width="436" height="511" loading="lazy"></a>
+                                    <a href="assets/demo/fraud-decline.jpg" target="_blank" rel="noopener"><img src="assets/demo/fraud-decline.jpg" alt="Local demo result: decline, risk score 0.2583, with three reason codes" width="436" height="511" loading="lazy"></a>
+                                </div>
+                                <figcaption>Local demo with made-up payments. One is approved, one declined with reason codes.</figcaption>
+                            </figure>
+</div>
 <details>
                         <summary>Methods, results, and limitations</summary>
-
-                        <p><strong>My work:</strong> past-only temporal features, model comparison, decision thresholds,
-                            sensitivity analysis, reason codes, and API scoring. The pipeline is covered by 153 tests.
-                        </p>
-                        <p><strong>Finding:</strong> held-out evidence for the challenger was mixed, so it remained
-                            provisional. This is a research prototype, not a deployed bank fraud system.</p>
+                        <p><strong>My work:</strong> chronological splits, model comparison, probability calibration,
+                            decision thresholds, reason codes and API scoring.</p>
+                        <p><strong>Full model (research only):</strong> 0.512 test PR-AUC (95% CI 0.480 to 0.545). It
+                            uses vendor columns whose timing cannot be verified, so the API does not serve it.</p>
+                        <p><strong>Simulated cost:</strong> $4,120 per 1,000 transactions with the serving model, against
+                            $5,174 when approving everything. It assumes $5 per review, $25 per false decline, fraud
+                            loss equal to the amount, and review catching 80% of fraud.</p>
+                        <p><strong>Limits:</strong> this is not production-ready. It rests on one public data set and
+                            nobody has operated it. On test, 5.61% of payments went to review, above the 5% capacity.
+                            For customers not seen in training, PR-AUC was 0.136 at a 2.73% fraud rate. The serving
+                            model also reads one vendor column, D1, as days since the card was first seen, which is an
+                            assumption.</p>
                     </details>
 </article>
                 <article class="project">
@@ -507,6 +534,16 @@
                             <path d="M7 17 17 7M7 7h10v10" />
                         </svg></a>
 </div>
+<div class="project-side">
+<figure class="demo-shots">
+                        <div class="demo-pair">
+                            <a href="assets/demo/sql-revenue-by-product.jpg" target="_blank" rel="noopener"><img src="assets/demo/sql-revenue-by-product.jpg" alt="Total revenue by product: generated SQL and a table of seven products" width="720" height="820" loading="lazy"></a>
+                            <a href="assets/demo/sql-top-quantity.jpg" target="_blank" rel="noopener"><img src="assets/demo/sql-top-quantity.jpg" alt="Top 3 products by total quantity: generated SQL and result table" width="720" height="820" loading="lazy"></a>
+                            <a href="assets/demo/sql-order-count.jpg" target="_blank" rel="noopener"><img src="assets/demo/sql-order-count.jpg" alt="How many orders are there: the answer is 200" width="720" height="612" loading="lazy"></a>
+                            <a href="assets/demo/sql-total-revenue.jpg" target="_blank" rel="noopener"><img src="assets/demo/sql-total-revenue.jpg" alt="What is the total revenue: the answer is 215175" width="720" height="612" loading="lazy"></a>
+                        </div>
+                        <figcaption>Four questions, each with its SQL and result. Local run in offline rule-based mode on made-up sales data.</figcaption>
+                    </figure></div>
 <details>
                         <summary>Methods and scope</summary>
 
