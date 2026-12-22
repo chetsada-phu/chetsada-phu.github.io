@@ -291,6 +291,59 @@
                     system around it.</p>
             </div>
             <div class="projects forecast-projects">
+                <article class="project">
+<div class="project-main">
+<div class="type">Predictive modeling · Decision design</div>
+                    <h3>Payment fraud risk modeling</h3>
+                    <p>A fraud decisioning pipeline on IEEE-CIS data. A LightGBM model scores each card-not-present
+                        payment, and a FastAPI service returns approve, review or decline with reason codes.</p>
+                    <div class="finding">0.215 test PR-AUC, against 0.034 for random ranking<small>95% CI 0.193 to 0.240.
+                            The serving model uses 20 fields a caller can supply. The 99,546-transaction test set comes
+                            later in time and was scored once.</small></div>
+                    <div class="tags">
+                        <span>Python</span><span>LightGBM</span><span>scikit-learn</span><span>FastAPI</span></div>
+<a href="https://github.com/chetsada-phu/payment-fraud-decisioning" target="_blank"
+                        rel="noopener" class="button">View repository <svg class="link-arrow" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M7 17 17 7M7 7h10v10" />
+                        </svg></a>
+</div>
+<div class="project-side">
+<table class="forecast-results">
+                                <caption>Test set, serving features · Higher is better</caption>
+                                <thead><tr><th scope="col">Method</th><th scope="col">PR-AUC</th><th scope="col">ROC-AUC</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Rules</th><td>0.034</td><td>0.466</td></tr>
+                                    <tr><th scope="row">Logistic Regression</th><td>0.160</td><td>0.759</td></tr>
+                                    <tr><th scope="row">XGBoost</th><td>0.204</td><td>0.820</td></tr>
+                                    <tr><th scope="row">LightGBM (served)</th><td><strong>0.215</strong></td><td><strong>0.831</strong></td></tr>
+                                </tbody>
+                            </table>
+                            <figure class="demo-shots">
+                                <div class="demo-pair">
+                                    <a href="assets/demo/fraud-approve.jpg" target="_blank" rel="noopener"><img src="assets/demo/fraud-approve.jpg" alt="Local demo result: approve, risk score 0.0172" width="436" height="511" loading="lazy"></a>
+                                    <a href="assets/demo/fraud-decline.jpg" target="_blank" rel="noopener"><img src="assets/demo/fraud-decline.jpg" alt="Local demo result: decline, risk score 0.2583, with three reason codes" width="436" height="511" loading="lazy"></a>
+                                </div>
+                                <figcaption>Local demo with made-up payments. One is approved, one declined with reason codes.</figcaption>
+                            </figure>
+</div>
+<details>
+                        <summary>Methods, results, and limitations</summary>
+                        <p><strong>My work:</strong> chronological splits, model comparison, probability calibration,
+                            decision thresholds, reason codes and API scoring.</p>
+                        <p><strong>Full model (research only):</strong> 0.512 test PR-AUC (95% CI 0.480 to 0.545). It
+                            uses vendor columns whose timing cannot be verified, so the API does not serve it.</p>
+                        <p><strong>Simulated cost:</strong> $4,120 per 1,000 transactions with the serving model, against
+                            $5,174 when approving everything. It assumes $5 per review, $25 per false decline, fraud
+                            loss equal to the amount, and review catching 80% of fraud.</p>
+                        <p><strong>Limits:</strong> this is not production-ready. It rests on one public data set and
+                            nobody has operated it. On test, 5.61% of payments went to review, above the 5% capacity.
+                            For customers not seen in training, PR-AUC was 0.136 at a 2.73% fraud rate. The serving
+                            model also reads one vendor column, D1, as days since the card was first seen, which is an
+                            assumption.</p>
+                    </details>
+</article>
                 <article class="project" id="store-sales-forecasting">
 <div class="project-main">
 <div class="type">Kaggle project · Corporación Favorita</div>
@@ -462,59 +515,6 @@
                         <p>Final forecast actuals are unavailable. Observed sales may differ from unconstrained demand.
                             Prediction intervals, promotion/price/stock data, and replenishment-cost evaluation are not
                             available. These are local validation MAE results, not Kaggle leaderboard scores.</p>
-                    </details>
-</article>
-                <article class="project">
-<div class="project-main">
-<div class="type">Predictive modeling · Decision design</div>
-                    <h3>Payment fraud risk modeling</h3>
-                    <p>A fraud decisioning pipeline on IEEE-CIS data. A LightGBM model scores each card-not-present
-                        payment, and a FastAPI service returns approve, review or decline with reason codes.</p>
-                    <div class="finding">0.215 test PR-AUC, against 0.034 for random ranking<small>95% CI 0.193 to 0.240.
-                            The serving model uses 20 fields a caller can supply. The 99,546-transaction test set comes
-                            later in time and was scored once.</small></div>
-                    <div class="tags">
-                        <span>Python</span><span>LightGBM</span><span>scikit-learn</span><span>FastAPI</span></div>
-<a href="https://github.com/chetsada-phu/payment-fraud-decisioning" target="_blank"
-                        rel="noopener" class="button">View repository <svg class="link-arrow" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                            stroke-linejoin="round" aria-hidden="true" focusable="false">
-                            <path d="M7 17 17 7M7 7h10v10" />
-                        </svg></a>
-</div>
-<div class="project-side">
-<table class="forecast-results">
-                                <caption>Test set, serving features · Higher is better</caption>
-                                <thead><tr><th scope="col">Method</th><th scope="col">PR-AUC</th><th scope="col">ROC-AUC</th></tr></thead>
-                                <tbody>
-                                    <tr><th scope="row">Rules</th><td>0.034</td><td>0.466</td></tr>
-                                    <tr><th scope="row">Logistic Regression</th><td>0.160</td><td>0.759</td></tr>
-                                    <tr><th scope="row">XGBoost</th><td>0.204</td><td>0.820</td></tr>
-                                    <tr><th scope="row">LightGBM (served)</th><td><strong>0.215</strong></td><td><strong>0.831</strong></td></tr>
-                                </tbody>
-                            </table>
-                            <figure class="demo-shots">
-                                <div class="demo-pair">
-                                    <a href="assets/demo/fraud-approve.jpg" target="_blank" rel="noopener"><img src="assets/demo/fraud-approve.jpg" alt="Local demo result: approve, risk score 0.0172" width="436" height="511" loading="lazy"></a>
-                                    <a href="assets/demo/fraud-decline.jpg" target="_blank" rel="noopener"><img src="assets/demo/fraud-decline.jpg" alt="Local demo result: decline, risk score 0.2583, with three reason codes" width="436" height="511" loading="lazy"></a>
-                                </div>
-                                <figcaption>Local demo with made-up payments. One is approved, one declined with reason codes.</figcaption>
-                            </figure>
-</div>
-<details>
-                        <summary>Methods, results, and limitations</summary>
-                        <p><strong>My work:</strong> chronological splits, model comparison, probability calibration,
-                            decision thresholds, reason codes and API scoring.</p>
-                        <p><strong>Full model (research only):</strong> 0.512 test PR-AUC (95% CI 0.480 to 0.545). It
-                            uses vendor columns whose timing cannot be verified, so the API does not serve it.</p>
-                        <p><strong>Simulated cost:</strong> $4,120 per 1,000 transactions with the serving model, against
-                            $5,174 when approving everything. It assumes $5 per review, $25 per false decline, fraud
-                            loss equal to the amount, and review catching 80% of fraud.</p>
-                        <p><strong>Limits:</strong> this is not production-ready. It rests on one public data set and
-                            nobody has operated it. On test, 5.61% of payments went to review, above the 5% capacity.
-                            For customers not seen in training, PR-AUC was 0.136 at a 2.73% fraud rate. The serving
-                            model also reads one vendor column, D1, as days since the card was first seen, which is an
-                            assumption.</p>
                     </details>
 </article>
                 <article class="project">
