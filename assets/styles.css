@@ -88,6 +88,14 @@ h3 { font-size: 25px; font-weight: 500; line-height: 1.25; letter-spacing: -.8px
 .demo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .demo-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
 .demo-shots figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; }
+.fill-side { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+.forecast-results.decision-counts th, .forecast-results.decision-counts td { text-align: center; width: 33.33%; }
+.decision-counts td { font-size: 18px; font-weight: 600; }
+.demo-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 36px; align-items: start; margin-top: 24px; }
+.demo-row .demo-shots { margin-top: 0; }
+.demo-row .demo-pair img { aspect-ratio: .87; object-fit: cover; object-position: top; }
+@media (max-width: 800px) { .demo-row { grid-template-columns: minmax(0, 1fr); } }
+.demo-video video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
 .finding { padding: 15px 17px; background: #f6f4fc; border-radius: 6px; border-left: 2px solid #a99bdf; color: var(--blue); font-size: 13px; font-weight: 700; margin: 18px 0 6px; }
 .finding small { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; font-weight: 400; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 17px 0 4px; }

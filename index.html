@@ -309,7 +309,7 @@
                             <path d="M7 17 17 7M7 7h10v10" />
                         </svg></a>
 </div>
-<div class="project-side">
+<div class="project-side fill-side">
 <table class="forecast-results">
                                 <caption>Test set, serving features · Higher is better</caption>
                                 <thead><tr><th scope="col">Method</th><th scope="col">PR-AUC</th><th scope="col">ROC-AUC</th></tr></thead>
@@ -320,6 +320,21 @@
                                     <tr><th scope="row">LightGBM (served)</th><td><strong>0.215</strong></td><td><strong>0.831</strong></td></tr>
                                 </tbody>
                             </table>
+                            <table class="forecast-results decision-counts">
+                                <caption>What the served model did with the 99,546 test payments</caption>
+                                <thead><tr><th scope="col">Approve</th><th scope="col">Review</th><th scope="col">Decline</th></tr></thead>
+                                <tbody><tr><td>91,518</td><td>5,589</td><td>2,439</td></tr></tbody>
+                            </table>
+</div>
+<div class="demo-row">
+<figure class="demo-shots demo-video">
+                        <video controls playsinline preload="none" width="1920" height="1080"
+                            poster="assets/demo/fraud-demo-poster.jpg" aria-label="Video demo of the payment fraud scoring page">
+                            <source src="assets/demo/fraud-demo.mp4" type="video/mp4">
+                            <a href="assets/demo/fraud-demo.mp4">Download the demo video</a>
+                        </video>
+                        <figcaption>54-second demo with made-up payments: approve, review, then decline. No sound.</figcaption>
+                    </figure>
                             <figure class="demo-shots">
                                 <div class="demo-pair">
                                     <a href="assets/demo/fraud-approve.jpg" target="_blank" rel="noopener"><img src="assets/demo/fraud-approve.jpg" alt="Local demo result: approve, risk score 0.0172" width="436" height="511" loading="lazy"></a>
@@ -328,7 +343,7 @@
                                 <figcaption>Local demo with made-up payments. One is approved, one declined with reason codes.</figcaption>
                             </figure>
 </div>
-<details>
+                    <details>
                         <summary>Methods, results, and limitations</summary>
                         <p><strong>My work:</strong> chronological splits, model comparison, probability calibration,
                             decision thresholds, reason codes and API scoring.</p>
