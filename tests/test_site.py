@@ -93,9 +93,9 @@ class PortfolioTests(unittest.TestCase):
     def test_introduction_matches_requested_wording(self):
         text = ' '.join(unescape((ROOT / 'index.html').read_text()).split())
         introduction = (
-            "I'm an Economics student working across Data Science, Machine Learning Engineering and Applied AI. "
-            'I analyze data, build and evaluate models, and develop AI applications '
-            'that support practical decisions.'
+            "I'm an Economics student working across Data Science, Machine Learning and Applied AI. "
+            "I like working with data, whether it's numbers, images or sound, and building models "
+            'that help people make practical decisions.'
         )
         self.assertIn(introduction, text)
 
