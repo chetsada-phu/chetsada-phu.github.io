@@ -57,7 +57,6 @@ h1 > span, .contact h2 > span { color: var(--blue); }
 .primary:hover { background: #41329c; color: white; border-color: #41329c; }
 .hero .buttons .button:not(.primary) { border-color: transparent; }
 .intro-note { display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: center; margin-top: 24px; color: var(--muted); font-size: 12px; }
-.location-dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; margin-right: 2px; }
 .link-arrow { display: inline-block; width: 1em; height: 1em; vertical-align: -.15em; margin-left: .2em; flex-shrink: 0; }
 /* A small process line keeps the emphasis on evidence, not decoration. */
 .approach { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 28px; padding: 17px 0 0; margin-top: 25px; border-top: 1px solid var(--line); font: 12px/1.7 var(--mono); color: var(--muted); }
