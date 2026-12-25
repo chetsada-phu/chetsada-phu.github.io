@@ -421,6 +421,53 @@
 </article>
                 <article class="project">
 <div class="project-main">
+<div class="type">Credit risk · Scorecard and fairness audit</div>
+                    <h3>Retail credit risk scoring</h3>
+                    <p>Estimating whether a loan case defaults, using Kaggle's Home Credit data. A 22-feature
+                        scorecard is the baseline and a 152-feature LightGBM is the challenger.</p>
+                    <div class="finding">0.642 test Gini, against 0.571 for the scorecard<small>Out-of-time test on weeks
+                            70 to 91, after training on weeks 0 to 55. The test was evaluated once.</small></div>
+                    <div class="tags"><span>Python</span><span>LightGBM</span><span>WoE scorecard</span><span>Calibration</span><span>Fairness
+                            audit</span></div>
+<a class="button" href="https://github.com/chetsada-phu/retail-credit-scoring"
+                        target="_blank" rel="noopener">View repository <svg class="link-arrow" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M7 17 17 7M7 7h10v10" />
+                        </svg></a>
+</div>
+<div class="project-side fill-side">
+<table class="forecast-results">
+                                <caption>Test window, default rate 2.19% · Higher is better</caption>
+                                <thead><tr><th scope="col">Model</th><th scope="col">AUC</th><th scope="col">Gini</th><th scope="col">KS</th><th scope="col">PR-AUC</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Scorecard</th><td>0.785</td><td>0.571</td><td>0.433</td><td>0.083</td></tr>
+                                    <tr><th scope="row">LightGBM</th><td><strong>0.821</strong></td><td><strong>0.642</strong></td><td><strong>0.486</strong></td><td><strong>0.132</strong></td></tr>
+                                </tbody>
+                            </table>
+                            <table class="forecast-results decision-counts">
+                                <caption>Simulated approval policy on the test window</caption>
+                                <thead><tr><th scope="col">Policy</th><th scope="col">Approved</th><th scope="col">Bad rate</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Approve everyone</th><td>100%</td><td>2.19%</td></tr>
+                                    <tr><th scope="row">LightGBM cutoff</th><td>96.3%</td><td>1.69%</td></tr>
+                                </tbody>
+                            </table>
+</div>
+<details>
+                        <summary>Methods, results, and limitations</summary>
+                        <p><strong>Method:</strong> out-of-time split, leakage checks, calibration, an approval policy
+                            and a fairness audit. Age, gender, marital status and close proxies are not predictors.</p>
+                        <p><strong>Calibration:</strong> it expected 2.70% defaults on test and 2.19% happened.</p>
+                        <p><strong>Fairness:</strong> age band and gender can still be partly predicted from the
+                            features, and calibration differs widely across both.</p>
+                        <p><strong>Limits:</strong> some features may carry information recorded after the loan
+                            decision. The default definition is unknown and the data may hold only granted loans. Costs
+                            are simulated, and nothing is deployed. Under the assumed costs, the cutoff adds little profit.</p>
+                    </details>
+</article>
+                <article class="project">
+<div class="project-main">
 <div class="type">USD/THB · Model comparison · Walk-forward evaluation</div>
                     <h3>USD/THB forecasting</h3>
                     <p>I tested whether statistical, machine learning and neural models can forecast the USD/THB rate
