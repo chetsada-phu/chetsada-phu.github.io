@@ -363,6 +363,55 @@
                             assumption.</p>
                     </details>
 </article>
+                <article class="project" id="dooeek">
+<div class="project-main">
+<div class="type">Recommender system · Live web app</div>
+                    <h3>Dooeek movie recommender</h3>
+                    <p>Name a movie you like and get ten more. Built on MovieLens 32M (32 million ratings from
+                        200,948 users) and served with FastAPI.</p>
+                    <div class="finding">5,370 different movies in the item-cosine lists, against 1,626 for the best-scoring model<small>The
+                            hybrid put The Shawshank Redemption in 95% of its lists, so the site uses item-item cosine for
+                            MovieLens films, even though its NDCG@10 is below most popular.</small></div>
+                    <div class="tags"><span>Python</span><span>Item-item cosine</span><span>ALS</span><span>Time-based
+                            split</span><span>FastAPI</span></div>
+<a class="button" href="https://dooeek.vercel.app" target="_blank" rel="noopener">Open the live site <svg
+                            class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M7 17 17 7M7 7h10v10" />
+                        </svg></a>
+</div>
+<div class="project-side fill-side">
+<table class="forecast-results">
+                                <caption>MovieLens test set, 7,749 users · Higher is better</caption>
+                                <thead><tr><th scope="col">Model</th><th scope="col">Recall@10</th><th scope="col">NDCG@10</th><th scope="col">Catalogue coverage</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Most popular</th><td>0.028</td><td>0.094</td><td>0.49%</td></tr>
+                                    <tr><th scope="row">Item cosine (live)</th><td>0.032</td><td>0.084</td><td><strong>6.55%</strong></td></tr>
+                                    <tr><th scope="row">Hybrid</th><td><strong>0.042</strong></td><td><strong>0.123</strong></td><td>1.84%</td></tr>
+                                </tbody>
+                            </table>
+                            <figure class="demo-shots">
+                                <div class="demo-pair">
+                                    <a href="assets/demo/dooeek-search.jpg" target="_blank" rel="noopener"><img src="assets/demo/dooeek-search.jpg" alt="Dooeek search box with Toy Story picked and Toy Story 2 as the first match" width="880" height="632" loading="lazy"></a>
+                                    <a href="assets/demo/dooeek-results.jpg" target="_blank" rel="noopener"><img src="assets/demo/dooeek-results.jpg" alt="Dooeek results list with posters, shared genres and how many people liked both films" width="880" height="632" loading="lazy"></a>
+                                </div>
+                                <figcaption>The live site, searching Toy Story. Posters: TMDB.</figcaption>
+                            </figure>
+</div>
+<details>
+                        <summary>Methods, results, and limitations</summary>
+                        <p><strong>Method:</strong> a rating of 4 stars or more counts as liked. The data is split by
+                            time, settings are chosen on validation and the test set is scored once. I compared most
+                            popular, item-item cosine, ALS, content similarity and a weighted hybrid.</p>
+                        <p><strong>Model choice:</strong> I chose item cosine for the site after seeing the test
+                            results. No setting was tuned on the test set.</p>
+                        <p><strong>Films outside MovieLens:</strong> Thai and other added films get content-based
+                            lists from Wikidata and Wikipedia. The table does not cover them.</p>
+                        <p><strong>Limits:</strong> offline scores only, with no user study. Only movies with at least
+                            200 earlier likes can be recommended from MovieLens. Non-commercial project, not endorsed
+                            by GroupLens.</p>
+                    </details>
+</article>
                 <article class="project" id="store-sales-forecasting">
 <div class="project-main">
 <div class="type">Kaggle project · Corporación Favorita</div>
