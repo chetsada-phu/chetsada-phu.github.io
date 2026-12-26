@@ -82,7 +82,7 @@ h3 { font-size: 25px; font-weight: 500; line-height: 1.25; letter-spacing: -.8px
 .project-main, .project-side { min-width: 0; }
 .project h4 { margin: 24px 0 10px; font-size: 18px; font-weight: 500; line-height: 1.4; }
 .project-main > .button { margin-top: 20px; padding: 0; border: 0; border-radius: 0; font-size: 12px; color: var(--blue); }
-.project-main > .button.primary { padding: 11px 18px; border: 1px solid var(--blue); border-radius: 7px; font-size: 13px; color: white; }
+.project-main > .button.primary { margin-top: 7px; padding: 6px 12px; border: 1px solid var(--blue); border-radius: 7px; color: white; }
 .demo-shots { margin: 0; }
 .forecast-results + .demo-shots { margin-top: 18px; }
 .demo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
